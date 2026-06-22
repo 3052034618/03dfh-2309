@@ -1,0 +1,192 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #F3EEFB 0%, $color-bg-page 40%);
+  padding: 0 $page-padding;
+  padding-bottom: calc(160rpx + env(safe-area-inset-bottom));
+}
+
+.greeting {
+  padding: $spacing-xl 0 $spacing-lg;
+}
+
+.greetingTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-sm;
+}
+
+.greetingText {
+  font-size: $font-size-xxl;
+  font-weight: $font-weight-bold;
+  color: $color-text-primary;
+  background: linear-gradient(135deg, $color-primary-darker 0%, #C2185B 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.greetingDate {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+}
+
+.greetingSub {
+  font-size: $font-size-md;
+  color: $color-text-secondary;
+  line-height: 1.6;
+}
+
+.section {
+  margin-bottom: $spacing-xl;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-md;
+}
+
+.sectionTitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.sectionMore {
+  font-size: $font-size-sm;
+  color: $color-primary-dark;
+}
+
+.reminderCard {
+  background: linear-gradient(135deg, #FFF8E1 0%, #FFECB3 100%);
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-lg;
+  box-shadow: 0 4rpx 20rpx rgba(255, 193, 7, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.reminderCard::before {
+  content: '';
+  position: absolute;
+  right: -40rpx;
+  top: -40rpx;
+  width: 160rpx;
+  height: 160rpx;
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: $radius-round;
+}
+
+.reminderTitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: #E65100;
+  margin-bottom: $spacing-sm;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.reminderContent {
+  font-size: $font-size-md;
+  color: #BF360C;
+  line-height: 1.7;
+  margin-bottom: $spacing-md;
+  padding-right: 80rpx;
+}
+
+.reminderBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16rpx 40rpx;
+  background: #FFFFFF;
+  border-radius: $radius-button;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: #E65100;
+  @include button-reset;
+  transition: all $transition-base;
+}
+
+.reminderBtn:active {
+  transform: scale(0.96);
+  opacity: 0.9;
+}
+
+.infoCard {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: 0 4rpx 20rpx rgba(179, 157, 219, 0.1);
+}
+
+.infoItem {
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-md;
+  padding: $spacing-md 0;
+}
+
+.infoItem + .infoItem {
+  border-top: 1rpx solid $color-divider;
+}
+
+.infoIcon {
+  font-size: 36rpx;
+  flex-shrink: 0;
+  width: 56rpx;
+  height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: $color-primary-lighter;
+  border-radius: $radius-round;
+}
+
+.infoContent {
+  flex: 1;
+}
+
+.infoTitle {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: 4rpx;
+}
+
+.infoDesc {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  line-height: 1.6;
+}
+
+.tips {
+  background: linear-gradient(135deg, $color-tertiary-light 0%, #B2DFDB 100%);
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+}
+
+.tipsTitle {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: #00695C;
+  margin-bottom: $spacing-sm;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.tipsText {
+  font-size: $font-size-sm;
+  color: #004D40;
+  line-height: 1.7;
+}

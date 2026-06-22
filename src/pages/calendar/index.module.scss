@@ -1,0 +1,238 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  background: $color-bg-page;
+  padding: 0 $page-padding;
+  padding-bottom: calc(120rpx + env(safe-area-inset-bottom));
+  padding-top: $spacing-lg;
+}
+
+.upcomingCard {
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-dark 100%);
+  border-radius: $radius-xl;
+  padding: $spacing-xl;
+  margin-bottom: $spacing-xl;
+  color: $color-text-white;
+  position: relative;
+  overflow: hidden;
+}
+
+.upcomingCard::before {
+  content: '';
+  position: absolute;
+  right: -60rpx;
+  bottom: -60rpx;
+  width: 200rpx;
+  height: 200rpx;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: $radius-round;
+}
+
+.upcomingLabel {
+  font-size: $font-size-sm;
+  opacity: 0.9;
+  margin-bottom: $spacing-sm;
+}
+
+.upcomingTitle {
+  font-size: $font-size-xxl;
+  font-weight: $font-weight-bold;
+  margin-bottom: $spacing-sm;
+}
+
+.upcomingSub {
+  font-size: $font-size-md;
+  opacity: 0.85;
+  margin-bottom: $spacing-lg;
+  line-height: 1.6;
+}
+
+.upcomingBtns {
+  display: flex;
+  gap: $spacing-md;
+  position: relative;
+  z-index: 1;
+}
+
+.btnSecondary {
+  flex: 1;
+  height: $button-height-md;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: $radius-button;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $color-text-white;
+  backdrop-filter: blur(10px);
+  @include button-reset;
+  transition: all $transition-base;
+}
+
+.btnSecondary:active {
+  opacity: 0.8;
+  transform: scale(0.98);
+}
+
+.btnPrimary {
+  flex: 1;
+  height: $button-height-md;
+  background: #FFFFFF;
+  border-radius: $radius-button;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $color-primary-dark;
+  @include button-reset;
+  transition: all $transition-base;
+}
+
+.btnPrimary:active {
+  opacity: 0.9;
+  transform: scale(0.98);
+}
+
+.sectionTitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-md;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.sessionsList {
+  margin-top: $spacing-xl;
+}
+
+.sessionCard {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-md;
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  box-shadow: 0 2rpx 12rpx rgba(179, 157, 219, 0.08);
+}
+
+.sessionNum {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: $radius-round;
+  background: $color-primary-lighter;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  flex-direction: column;
+}
+
+.numText {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  color: $color-primary-dark;
+  line-height: 1;
+}
+
+.numLabel {
+  font-size: 18rpx;
+  color: $color-primary;
+  margin-top: 2rpx;
+}
+
+.sessionInfo {
+  flex: 1;
+}
+
+.sessionDate {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: 8rpx;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.sessionDetail {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.statusTag {
+  padding: 6rpx 16rpx;
+  border-radius: $radius-round;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+}
+
+.statusDone {
+  background: $color-success-light;
+  color: #2E7D32;
+}
+
+.statusUpcoming {
+  background: $color-warning-light;
+  color: #E65100;
+}
+
+.sunAlert {
+  margin-top: $spacing-md;
+  padding: $spacing-md;
+  background: $color-warm-light;
+  border-radius: $radius-md;
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-sm;
+}
+
+.sunIcon {
+  font-size: 28rpx;
+  flex-shrink: 0;
+}
+
+.sunText {
+  flex: 1;
+  font-size: $font-size-sm;
+  color: #E65100;
+  line-height: 1.6;
+}
+
+.emptyState {
+  padding: 120rpx 48rpx;
+  text-align: center;
+}
+
+.emptyIcon {
+  font-size: 80rpx;
+  margin-bottom: $spacing-lg;
+}
+
+.emptyText {
+  font-size: $font-size-md;
+  color: $color-text-tertiary;
+  line-height: 1.8;
+}
+
+.emptyBtn {
+  margin-top: $spacing-xl;
+  padding: 24rpx 64rpx;
+  background: $color-primary;
+  border-radius: $radius-button;
+  color: $color-text-white;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  @include button-reset;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}

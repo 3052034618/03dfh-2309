@@ -1,0 +1,219 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  background: $color-bg-page;
+  padding: 0 $page-padding;
+  padding-bottom: calc(180rpx + env(safe-area-inset-bottom));
+  padding-top: $spacing-lg;
+}
+
+.headerCard {
+  background: linear-gradient(135deg, $color-secondary-light 0%, $color-warm-light 100%);
+  border-radius: $radius-xl;
+  padding: $spacing-xl;
+  margin-bottom: $spacing-xl;
+  position: relative;
+  overflow: hidden;
+}
+
+.headerTitle {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  color: #C2185B;
+  margin-bottom: $spacing-xs;
+}
+
+.headerSub {
+  font-size: $font-size-sm;
+  color: #880E4F;
+  line-height: 1.6;
+}
+
+.dateBadge {
+  position: absolute;
+  top: $spacing-lg;
+  right: $spacing-lg;
+  background: rgba(255, 255, 255, 0.7);
+  padding: 8rpx 20rpx;
+  border-radius: $radius-round;
+  font-size: $font-size-xs;
+  color: #AD1457;
+  font-weight: $font-weight-medium;
+}
+
+.formCard {
+  background: $color-bg-card;
+  border-radius: $radius-xl;
+  padding: $spacing-xl;
+  margin-bottom: $spacing-xl;
+  box-shadow: 0 4rpx 20rpx rgba(179, 157, 219, 0.08);
+}
+
+.formTitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-lg;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.noteSection {
+  margin-top: $spacing-lg;
+  padding-top: $spacing-lg;
+  border-top: 1rpx solid $color-divider;
+}
+
+.noteLabel {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-md;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.noteHint {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  font-weight: $font-weight-normal;
+  margin-left: auto;
+}
+
+.noteInput {
+  width: 100%;
+  min-height: 160rpx;
+  padding: $spacing-md;
+  background: $color-bg-hover;
+  border-radius: $radius-lg;
+  font-size: $font-size-sm;
+  color: $color-text-primary;
+  line-height: 1.6;
+  border: 2rpx solid transparent;
+  transition: all $transition-base;
+  box-sizing: border-box;
+}
+
+.noteInput:focus {
+  background: $color-bg-card;
+  border-color: $color-primary;
+}
+
+.interpretCard {
+  background: $color-bg-card;
+  border-radius: $radius-xl;
+  padding: $spacing-xl;
+  margin-bottom: $spacing-xl;
+  box-shadow: 0 4rpx 20rpx rgba(179, 157, 219, 0.08);
+}
+
+.interpretTitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-md;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.interpretBox {
+  padding: $spacing-lg;
+  border-radius: $radius-lg;
+}
+
+.interpretLevel {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  margin-bottom: $spacing-sm;
+}
+
+.interpretContent {
+  font-size: $font-size-sm;
+  line-height: 1.7;
+}
+
+.historyCard {
+  background: $color-bg-card;
+  border-radius: $radius-xl;
+  padding: $spacing-xl;
+  box-shadow: 0 4rpx 20rpx rgba(179, 157, 219, 0.08);
+}
+
+.historyHeader {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-md;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.historyItem {
+  padding: $spacing-md 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.historyItem + .historyItem {
+  border-top: 1rpx solid $color-divider;
+}
+
+.historyDate {
+  font-size: $font-size-sm;
+  color: $color-text-primary;
+  font-weight: $font-weight-medium;
+}
+
+.historyDay {
+  font-size: $font-size-xs;
+  color: $color-primary-dark;
+  background: $color-primary-lighter;
+  padding: 4rpx 12rpx;
+  border-radius: $radius-round;
+  margin-left: $spacing-sm;
+}
+
+.historyEmojis {
+  display: flex;
+  gap: 8rpx;
+  font-size: 24rpx;
+}
+
+.bottomBar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: $spacing-md $page-padding calc($spacing-md + env(safe-area-inset-bottom));
+  background: #FFFFFF;
+  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.06);
+  display: flex;
+  gap: $spacing-md;
+}
+
+.saveBtn {
+  flex: 1;
+  height: $button-height-lg;
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-dark 100%);
+  border-radius: $radius-button;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-white;
+  @include button-reset;
+  box-shadow: 0 8rpx 24rpx rgba(149, 117, 205, 0.3);
+  transition: all $transition-base;
+}
+
+.saveBtn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}

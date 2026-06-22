@@ -1,0 +1,333 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  background: $color-bg-page;
+  padding: 0 $page-padding;
+  padding-bottom: calc(120rpx + env(safe-area-inset-bottom));
+  padding-top: $spacing-lg;
+}
+
+.guideCard {
+  background: linear-gradient(135deg, $color-primary-lighter 0%, $color-tertiary-light 100%);
+  border-radius: $radius-xl;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-xl;
+}
+
+.guideTitle {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-primary-darker;
+  margin-bottom: $spacing-sm;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.guideRow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $spacing-sm;
+}
+
+.guideItem {
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: $radius-md;
+  padding: $spacing-md $spacing-sm;
+  text-align: center;
+}
+
+.guideEmoji {
+  font-size: 40rpx;
+  margin-bottom: 4rpx;
+}
+
+.guideLabel {
+  font-size: $font-size-xs;
+  color: $color-primary-dark;
+  font-weight: $font-weight-medium;
+  margin-bottom: 2rpx;
+}
+
+.guideDesc {
+  font-size: 20rpx;
+  color: $color-text-secondary;
+  line-height: 1.4;
+}
+
+.angleTab {
+  display: flex;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-lg;
+  background: $color-bg-card;
+  padding: 8rpx;
+  border-radius: $radius-lg;
+}
+
+.angleTabItem {
+  flex: 1;
+  padding: $spacing-sm;
+  border-radius: $radius-md;
+  text-align: center;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  font-weight: $font-weight-medium;
+  transition: all $transition-base;
+}
+
+.angleTabActive {
+  background: $color-primary;
+  color: #FFFFFF;
+  box-shadow: 0 4rpx 12rpx rgba(149, 117, 205, 0.3);
+}
+
+.photoGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $spacing-md;
+  margin-bottom: $spacing-xl;
+}
+
+.photoCard {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+}
+
+.photoImgWrap {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background: $color-bg-hover;
+  position: relative;
+}
+
+.photoImg {
+  width: 100%;
+  height: 100%;
+}
+
+.photoTag {
+  position: absolute;
+  top: $spacing-sm;
+  left: $spacing-sm;
+  padding: 4rpx 12rpx;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: $radius-round;
+  font-size: 20rpx;
+  color: #FFFFFF;
+  backdrop-filter: blur(10px);
+}
+
+.photoInfo {
+  padding: $spacing-md;
+  text-align: center;
+}
+
+.photoDate {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: 4rpx;
+}
+
+.photoSession {
+  font-size: 20rpx;
+  color: $color-text-tertiary;
+}
+
+.addPhoto {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+  aspect-ratio: 3 / 4;
+  border: 2rpx dashed $color-primary-light;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: $spacing-sm;
+  transition: all $transition-base;
+}
+
+.addPhoto:active {
+  background: $color-primary-lighter;
+}
+
+.addIcon {
+  font-size: 56rpx;
+}
+
+.addText {
+  font-size: $font-size-sm;
+  color: $color-primary-dark;
+  font-weight: $font-weight-medium;
+}
+
+.compareSection {
+  margin-bottom: $spacing-xl;
+}
+
+.sectionTitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-md;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.compareCard {
+  background: $color-bg-card;
+  border-radius: $radius-xl;
+  padding: $spacing-lg;
+  box-shadow: 0 4rpx 20rpx rgba(179, 157, 219, 0.1);
+}
+
+.compareRow {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $spacing-md;
+  margin-bottom: $spacing-md;
+}
+
+.compareItem {
+  position: relative;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  background: $color-bg-hover;
+}
+
+.compareImg {
+  width: 100%;
+  height: 100%;
+}
+
+.compareLabel {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: $spacing-sm $spacing-md;
+  background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.6) 100%);
+  color: #FFFFFF;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+}
+
+.timeline {
+  margin-bottom: $spacing-xl;
+}
+
+.timelineList {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.timelineItem {
+  display: flex;
+  gap: $spacing-md;
+  position: relative;
+  padding-bottom: $spacing-lg;
+}
+
+.timelineItem:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 27rpx;
+  top: 72rpx;
+  bottom: 0;
+  width: 2rpx;
+  background: $color-border;
+}
+
+.timelineDot {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: $radius-round;
+  background: $color-primary-lighter;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 24rpx;
+  color: $color-primary-dark;
+  font-weight: $font-weight-bold;
+  position: relative;
+  z-index: 1;
+}
+
+.timelineContent {
+  flex: 1;
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-md;
+  box-shadow: 0 2rpx 12rpx rgba(179, 157, 219, 0.06);
+}
+
+.timelineDate {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: 8rpx;
+}
+
+.timelineDesc {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  line-height: 1.6;
+}
+
+.timelineThumb {
+  display: flex;
+  gap: 12rpx;
+  margin-top: $spacing-sm;
+}
+
+.timelineThumbItem {
+  width: 100rpx;
+  height: 120rpx;
+  border-radius: $radius-sm;
+  overflow: hidden;
+  background: $color-bg-hover;
+}
+
+.timelineThumbImg {
+  width: 100%;
+  height: 100%;
+}
+
+.bottomBar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: $spacing-md $page-padding calc($spacing-md + env(safe-area-inset-bottom));
+  background: #FFFFFF;
+  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.06);
+}
+
+.uploadBtn {
+  width: 100%;
+  height: $button-height-lg;
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-dark 100%);
+  border-radius: $radius-button;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-white;
+  @include button-reset;
+  box-shadow: 0 8rpx 24rpx rgba(149, 117, 205, 0.3);
+  transition: all $transition-base;
+}
+
+.uploadBtn:active {
+  transform: scale(0.98);
+}

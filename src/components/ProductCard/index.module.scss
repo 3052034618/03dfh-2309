@@ -1,0 +1,142 @@
+@use '@/styles/variables.scss' as *;
+
+.card {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: 0 4rpx 20rpx rgba(179, 157, 219, 0.1);
+  margin-bottom: $spacing-md;
+  display: flex;
+  gap: $spacing-md;
+}
+
+.cardCompact {
+  padding: $spacing-md;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.imgWrap {
+  width: 180rpx;
+  height: 180rpx;
+  border-radius: $radius-md;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: $color-bg-hover;
+}
+
+.imgCompact {
+  width: 100%;
+  height: 200rpx;
+}
+
+.img {
+  width: 100%;
+  height: 100%;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: $spacing-sm;
+}
+
+.title {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  flex: 1;
+  line-height: 1.3;
+  @include text-ellipsis;
+}
+
+.titleCompact {
+  font-size: $font-size-md;
+}
+
+.badge {
+  padding: 6rpx 16rpx;
+  background: $color-secondary-light;
+  border-radius: $radius-round;
+  font-size: $font-size-xs;
+  color: #C2185B;
+  font-weight: $font-weight-medium;
+  margin-left: $spacing-sm;
+  flex-shrink: 0;
+}
+
+.brand {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  margin-bottom: 8rpx;
+}
+
+.priceRow {
+  display: flex;
+  align-items: baseline;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-sm;
+}
+
+.price {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  color: #D81B60;
+}
+
+.priceCompact {
+  font-size: $font-size-lg;
+}
+
+.originalPrice {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+  text-decoration: line-through;
+}
+
+.desc {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  line-height: 1.5;
+  margin-bottom: $spacing-sm;
+  @include text-ellipsis-multi(2);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.tag {
+  padding: 4rpx 14rpx;
+  background: $color-primary-lighter;
+  border-radius: $radius-sm;
+  font-size: 20rpx;
+  color: $color-primary-dark;
+}
+
+.doctorNote {
+  padding: $spacing-md;
+  background: $color-tertiary-light;
+  border-radius: $radius-md;
+  margin-top: $spacing-sm;
+}
+
+.noteTitle {
+  font-size: $font-size-xs;
+  color: #00695C;
+  font-weight: $font-weight-semibold;
+  margin-bottom: 4rpx;
+}
+
+.noteText {
+  font-size: $font-size-sm;
+  color: #00695C;
+  line-height: 1.5;
+}

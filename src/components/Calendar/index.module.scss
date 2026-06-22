@@ -1,0 +1,167 @@
+@use '@/styles/variables.scss' as *;
+
+.calendarWrap {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: 0 4rpx 20rpx rgba(179, 157, 219, 0.1);
+}
+
+.headerNav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-lg;
+}
+
+.monthTitle {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.navBtn {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: $radius-round;
+  background: $color-bg-hover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: $font-size-lg;
+  color: $color-text-secondary;
+  transition: all $transition-base;
+}
+
+.navBtn:active {
+  background: $color-primary-lighter;
+  color: $color-primary-dark;
+}
+
+.weekRow {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-bottom: $spacing-sm;
+}
+
+.weekCell {
+  text-align: center;
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+  padding: $spacing-sm 0;
+  font-weight: $font-weight-medium;
+}
+
+.weekend {
+  color: $color-primary;
+}
+
+.daysGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4rpx;
+}
+
+.dayCell {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: $radius-md;
+  position: relative;
+  transition: all $transition-base;
+}
+
+.dayEmpty {
+  background: transparent;
+}
+
+.dayNumber {
+  font-size: $font-size-md;
+  color: $color-text-primary;
+  font-weight: $font-weight-medium;
+}
+
+.dayOtherMonth {
+  color: $color-text-disabled;
+}
+
+.dayToday {
+  background: $color-primary;
+  .dayNumber {
+    color: $color-text-white;
+    font-weight: $font-weight-bold;
+  }
+}
+
+.dayTreatment {
+  background: $color-secondary-light;
+  border: 2rpx solid $color-secondary;
+  .dayNumber {
+    color: #C2185B;
+    font-weight: $font-weight-semibold;
+  }
+}
+
+.dayAvoidSun {
+  background: $color-warm-light;
+  .dayNumber {
+    color: #E65100;
+  }
+}
+
+.dayCompleted {
+  background: $color-success-light;
+  .dayNumber {
+    color: #2E7D32;
+  }
+}
+
+.dayMarks {
+  position: absolute;
+  bottom: 6rpx;
+  display: flex;
+  gap: 4rpx;
+}
+
+.mark {
+  width: 8rpx;
+  height: 8rpx;
+  border-radius: $radius-round;
+}
+
+.markTreatment { background: $color-secondary; }
+.markAvoidSun { background: $color-warning; }
+.markCheckin { background: $color-success; }
+
+.dayCell:active {
+  opacity: 0.8;
+  transform: scale(0.95);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-md;
+  margin-top: $spacing-lg;
+  padding-top: $spacing-md;
+  border-top: 1rpx solid $color-divider;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.legendDot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: $radius-round;
+}
+
+.legendText {
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+}

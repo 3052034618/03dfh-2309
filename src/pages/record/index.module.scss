@@ -1,0 +1,257 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  background: $color-bg-page;
+  padding: 0 $page-padding;
+  padding-bottom: calc(160rpx + env(safe-area-inset-bottom));
+  padding-top: $spacing-lg;
+}
+
+.headerCard {
+  background: linear-gradient(135deg, $color-secondary-light 0%, $color-primary-lighter 100%);
+  border-radius: $radius-xl;
+  padding: $spacing-xl;
+  margin-bottom: $spacing-xl;
+  display: flex;
+  align-items: center;
+  gap: $spacing-lg;
+}
+
+.statsItem {
+  flex: 1;
+  text-align: center;
+}
+
+.statsNum {
+  font-size: 56rpx;
+  font-weight: $font-weight-bold;
+  color: $color-primary-darker;
+  line-height: 1;
+  margin-bottom: $spacing-xs;
+}
+
+.statsLabel {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.divider {
+  width: 1rpx;
+  height: 80rpx;
+  background: rgba(149, 117, 205, 0.2);
+}
+
+.actionRow {
+  display: flex;
+  gap: $spacing-md;
+  margin-bottom: $spacing-xl;
+}
+
+.actionBtn {
+  flex: 1;
+  height: $button-height-lg;
+  border-radius: $radius-button;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  @include button-reset;
+  transition: all $transition-base;
+}
+
+.actionBtn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.btnPink {
+  background: linear-gradient(135deg, $color-secondary 0%, #F06292 100%);
+  color: $color-text-white;
+  box-shadow: 0 8rpx 24rpx rgba(240, 98, 146, 0.3);
+}
+
+.btnPurple {
+  background: linear-gradient(135deg, $color-primary-light 0%, $color-primary-dark 100%);
+  color: $color-text-white;
+  box-shadow: 0 8rpx 24rpx rgba(149, 117, 205, 0.3);
+}
+
+.sectionTitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-md;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sectionTitleMore {
+  font-size: $font-size-sm;
+  color: $color-primary-dark;
+  font-weight: $font-weight-medium;
+}
+
+.photoSection {
+  margin-bottom: $spacing-xl;
+}
+
+.photoList {
+  display: flex;
+  gap: $spacing-md;
+  overflow-x: auto;
+  padding-bottom: 8rpx;
+  @include scroll-x-container;
+}
+
+.photoItem {
+  @include scroll-x-item(200rpx);
+  flex-shrink: 0;
+  margin-right: $spacing-md;
+}
+
+.photoCard {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+}
+
+.photoImgWrap {
+  width: 100%;
+  height: 240rpx;
+  background: $color-bg-hover;
+}
+
+.photoImg {
+  width: 100%;
+  height: 100%;
+}
+
+.photoInfo {
+  padding: $spacing-sm $spacing-md;
+}
+
+.photoDate {
+  font-size: $font-size-xs;
+  color: $color-text-primary;
+  font-weight: $font-weight-semibold;
+  margin-bottom: 4rpx;
+}
+
+.photoSession {
+  font-size: 20rpx;
+  color: $color-text-tertiary;
+}
+
+.checkinList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.checkinCard {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: 0 2rpx 12rpx rgba(179, 157, 219, 0.08);
+}
+
+.checkinHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-md;
+}
+
+.checkinDate {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.dayBadge {
+  padding: 4rpx 12rpx;
+  background: $color-primary-lighter;
+  border-radius: $radius-round;
+  font-size: 20rpx;
+  color: $color-primary-dark;
+  font-weight: $font-weight-medium;
+}
+
+.checkinStatus {
+  display: flex;
+  gap: 6rpx;
+}
+
+.statusDot {
+  padding: 6rpx 14rpx;
+  border-radius: $radius-round;
+  font-size: 20rpx;
+  font-weight: $font-weight-medium;
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+}
+
+.emotionRow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $spacing-sm;
+  margin-bottom: $spacing-md;
+}
+
+.emotionItem {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: $spacing-sm;
+  background: $color-bg-hover;
+  border-radius: $radius-md;
+}
+
+.emotionEmoji {
+  font-size: 32rpx;
+}
+
+.emotionLabel {
+  font-size: 20rpx;
+  color: $color-text-secondary;
+}
+
+.noteBox {
+  padding: $spacing-md;
+  background: $color-primary-lighter;
+  border-radius: $radius-md;
+}
+
+.noteText {
+  font-size: $font-size-sm;
+  color: $color-primary-darker;
+  line-height: 1.6;
+}
+
+.emptyState {
+  padding: 80rpx 48rpx;
+  text-align: center;
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+}
+
+.emptyIcon {
+  font-size: 64rpx;
+  margin-bottom: $spacing-md;
+}
+
+.emptyText {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+  line-height: 1.8;
+  margin-bottom: $spacing-md;
+}

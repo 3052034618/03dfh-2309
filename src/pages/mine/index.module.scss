@@ -1,0 +1,302 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  background: $color-bg-page;
+  padding-bottom: calc(160rpx + env(safe-area-inset-bottom));
+}
+
+.header {
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-darker 100%);
+  padding: 80rpx $page-padding 100rpx;
+  position: relative;
+  overflow: hidden;
+}
+
+.header::before {
+  content: '';
+  position: absolute;
+  right: -80rpx;
+  top: -40rpx;
+  width: 240rpx;
+  height: 240rpx;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: $radius-round;
+}
+
+.header::after {
+  content: '';
+  position: absolute;
+  left: -60rpx;
+  bottom: -80rpx;
+  width: 180rpx;
+  height: 180rpx;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: $radius-round;
+}
+
+.userInfo {
+  display: flex;
+  align-items: center;
+  gap: $spacing-lg;
+  position: relative;
+  z-index: 1;
+}
+
+.avatar {
+  width: 128rpx;
+  height: 128rpx;
+  border-radius: $radius-round;
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 64rpx;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.15);
+  flex-shrink: 0;
+  border: 4rpx solid rgba(255, 255, 255, 0.5);
+}
+
+.userText {
+  flex: 1;
+  color: $color-text-white;
+}
+
+.userName {
+  font-size: $font-size-xxl;
+  font-weight: $font-weight-bold;
+  margin-bottom: 8rpx;
+}
+
+.userDesc {
+  font-size: $font-size-sm;
+  opacity: 0.85;
+}
+
+.courseBadge {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 12rpx;
+  padding: 6rpx 20rpx;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: $radius-round;
+  font-size: $font-size-xs;
+  backdrop-filter: blur(10px);
+}
+
+.cardContainer {
+  margin-top: -60rpx;
+  padding: 0 $page-padding;
+  position: relative;
+  z-index: 2;
+}
+
+.summaryCard {
+  background: $color-bg-card;
+  border-radius: $radius-xl;
+  padding: $spacing-xl;
+  margin-bottom: $spacing-xl;
+  box-shadow: 0 8rpx 32rpx rgba(179, 157, 219, 0.18);
+}
+
+.summaryRow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-bottom: $spacing-lg;
+}
+
+.summaryItem {
+  text-align: center;
+  position: relative;
+}
+
+.summaryItem + .summaryItem::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 20%;
+  height: 60%;
+  width: 1rpx;
+  background: $color-divider;
+}
+
+.summaryNum {
+  font-size: 44rpx;
+  font-weight: $font-weight-bold;
+  color: $color-primary-darker;
+  line-height: 1.2;
+  margin-bottom: 4rpx;
+}
+
+.summaryLabel {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.progressRow {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+}
+
+.progressBar {
+  flex: 1;
+  height: 16rpx;
+  background: $color-bg-hover;
+  border-radius: $radius-round;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: linear-gradient(90deg, $color-secondary 0%, $color-primary 100%);
+  border-radius: $radius-round;
+  transition: width $transition-base;
+}
+
+.progressText {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $color-primary-dark;
+  flex-shrink: 0;
+  width: 100rpx;
+  text-align: right;
+}
+
+.menuSection {
+  padding: 0 $page-padding;
+  margin-bottom: $spacing-xl;
+}
+
+.menuTitle {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+  margin-bottom: $spacing-md;
+  padding-left: 8rpx;
+}
+
+.menuCard {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  box-shadow: 0 2rpx 12rpx rgba(179, 157, 219, 0.08);
+}
+
+.menuItem {
+  display: flex;
+  align-items: center;
+  padding: $spacing-lg;
+  gap: $spacing-md;
+  transition: background $transition-fast;
+}
+
+.menuItem:active {
+  background: $color-bg-hover;
+}
+
+.menuItem + .menuItem {
+  border-top: 1rpx solid $color-divider;
+}
+
+.menuIcon {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: $radius-md;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  flex-shrink: 0;
+}
+
+.iconPurple { background: $color-primary-lighter; }
+.iconPink { background: $color-secondary-light; }
+.iconTeal { background: $color-tertiary-light; }
+.iconAmber { background: $color-warm-light; }
+.iconBlue { background: #BBDEFB; }
+.iconGreen { background: $color-success-light; }
+.iconOrange { background: #FFCCBC; }
+
+.menuText {
+  flex: 1;
+}
+
+.menuName {
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+  margin-bottom: 4rpx;
+}
+
+.menuDesc {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.menuArrow {
+  font-size: $font-size-lg;
+  color: $color-text-tertiary;
+}
+
+.menuBadge {
+  padding: 4rpx 14rpx;
+  background: $color-secondary;
+  border-radius: $radius-round;
+  font-size: 20rpx;
+  color: #FFFFFF;
+  font-weight: $font-weight-semibold;
+  margin-right: 8rpx;
+}
+
+.clinicInfo {
+  margin: 0 $page-padding $spacing-xl;
+  padding: $spacing-lg;
+  background: linear-gradient(135deg, $color-tertiary-light 0%, #B2EBF2 100%);
+  border-radius: $radius-lg;
+}
+
+.clinicTitle {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: #00695C;
+  margin-bottom: $spacing-sm;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.clinicName {
+  font-size: $font-size-sm;
+  color: #004D40;
+  margin-bottom: 4rpx;
+}
+
+.clinicDoctor {
+  font-size: $font-size-xs;
+  color: #00796B;
+}
+
+.clinicRow {
+  display: flex;
+  gap: $spacing-md;
+  margin-top: $spacing-md;
+}
+
+.clinicBtn {
+  flex: 1;
+  height: $button-height-sm;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: $radius-button;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  color: #00695C;
+  @include button-reset;
+  transition: all $transition-base;
+}
+
+.clinicBtn:active {
+  background: rgba(255, 255, 255, 0.9);
+}

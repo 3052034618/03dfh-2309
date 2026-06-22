@@ -1,0 +1,409 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  background: $color-bg-page;
+  padding-bottom: calc(160rpx + env(safe-area-inset-bottom));
+}
+
+.pageWithList {
+  padding: 0;
+}
+
+.headerCard {
+  margin: $spacing-lg $page-padding;
+}
+
+.advisorCard {
+  background: linear-gradient(135deg, $color-tertiary-light 0%, #B2EBF2 100%);
+  border-radius: $radius-xl;
+  padding: $spacing-xl;
+  display: flex;
+  align-items: center;
+  gap: $spacing-lg;
+  margin-bottom: $spacing-lg;
+}
+
+.avatar {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: $radius-round;
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.08);
+  flex-shrink: 0;
+}
+
+.info {
+  flex: 1;
+  min-width: 0;
+}
+
+.name {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-bold;
+  color: #00695C;
+  margin-bottom: 4rpx;
+}
+
+.role {
+  font-size: $font-size-sm;
+  color: #00897B;
+}
+
+.onlineBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6rpx;
+  margin-top: 6rpx;
+  font-size: 20rpx;
+  color: #2E7D32;
+}
+
+.onlineDot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: $radius-round;
+  background: $color-success;
+}
+
+.ctaBtn {
+  padding: 16rpx 32rpx;
+  background: #FFFFFF;
+  border-radius: $radius-button;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: #00695C;
+  @include button-reset;
+  transition: all $transition-base;
+  box-shadow: 0 4rpx 12rpx rgba(0, 105, 92, 0.15);
+}
+
+.ctaBtn:active {
+  transform: scale(0.96);
+}
+
+.sectionTitle {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin: $spacing-lg $page-padding $spacing-md;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.convList {
+  padding: 0 $page-padding;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.convCard {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  box-shadow: 0 2rpx 12rpx rgba(179, 157, 219, 0.06);
+  transition: all $transition-base;
+}
+
+.convCard:active {
+  background: $color-bg-hover;
+}
+
+.convAvatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: $radius-round;
+  background: $color-primary-lighter;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.unreadBadge {
+  position: absolute;
+  top: -4rpx;
+  right: -4rpx;
+  min-width: 32rpx;
+  height: 32rpx;
+  padding: 0 8rpx;
+  background: $color-error;
+  border-radius: $radius-round;
+  color: #FFFFFF;
+  font-size: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: $font-weight-bold;
+}
+
+.convContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.convTitle {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: 8rpx;
+  @include text-ellipsis;
+}
+
+.convLast {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  @include text-ellipsis;
+}
+
+.convMeta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8rpx;
+  flex-shrink: 0;
+}
+
+.convTime {
+  font-size: 20rpx;
+  color: $color-text-tertiary;
+}
+
+.convStatus {
+  font-size: 20rpx;
+  padding: 4rpx 12rpx;
+  border-radius: $radius-round;
+}
+
+.statusOpen {
+  background: $color-primary-lighter;
+  color: $color-primary-dark;
+}
+
+.statusClosed {
+  background: $color-bg-hover;
+  color: $color-text-tertiary;
+}
+
+.newConvBtn {
+  margin: $spacing-lg $page-padding;
+  padding: $spacing-lg;
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-dark 100%);
+  border-radius: $radius-button;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  color: #FFFFFF;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  @include button-reset;
+  box-shadow: 0 8rpx 24rpx rgba(149, 117, 205, 0.3);
+  transition: all $transition-base;
+}
+
+.newConvBtn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.chatArea {
+  padding: $spacing-lg $page-padding;
+  flex: 1;
+}
+
+.chatList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+}
+
+.msgWrap {
+  display: flex;
+  gap: $spacing-sm;
+  max-width: 85%;
+}
+
+.msgCustomer {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.msgAdvisor {
+  align-self: flex-start;
+}
+
+.msgAvatar {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: $radius-round;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  flex-shrink: 0;
+}
+
+.avatarCustomer {
+  background: $color-primary-lighter;
+}
+
+.avatarAdvisor {
+  background: $color-tertiary-light;
+}
+
+.msgContent {
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+
+.msgName {
+  font-size: 20rpx;
+  color: $color-text-tertiary;
+  padding: 0 12rpx;
+}
+
+.msgBubble {
+  padding: $spacing-md $spacing-lg;
+  border-radius: $radius-lg;
+  font-size: $font-size-sm;
+  line-height: 1.7;
+}
+
+.bubbleCustomer {
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-dark 100%);
+  color: #FFFFFF;
+  border-top-right-radius: $radius-sm;
+}
+
+.bubbleAdvisor {
+  background: #FFFFFF;
+  color: $color-text-primary;
+  border-top-left-radius: $radius-sm;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+}
+
+.msgImages {
+  display: flex;
+  gap: $spacing-xs;
+  margin-top: $spacing-sm;
+  flex-wrap: wrap;
+}
+
+.msgImgWrap {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: $radius-md;
+  overflow: hidden;
+  background: $color-bg-hover;
+}
+
+.msgImg {
+  width: 100%;
+  height: 100%;
+}
+
+.msgTime {
+  font-size: 20rpx;
+  color: $color-text-tertiary;
+  padding: 0 12rpx;
+}
+
+.inputBar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: $spacing-md $page-padding calc($spacing-md + env(safe-area-inset-bottom));
+  background: #FFFFFF;
+  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.06);
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+}
+
+.imgBtn {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: $radius-md;
+  background: $color-bg-hover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  flex-shrink: 0;
+  transition: all $transition-base;
+}
+
+.imgBtn:active {
+  background: $color-border;
+}
+
+.inputWrap {
+  flex: 1;
+  background: $color-bg-hover;
+  border-radius: $radius-button;
+  padding: 0 $spacing-lg;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+}
+
+.input {
+  flex: 1;
+  height: 100%;
+  font-size: $font-size-sm;
+  color: $color-text-primary;
+}
+
+.sendBtn {
+  height: 72rpx;
+  padding: 0 $spacing-xl;
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-dark 100%);
+  border-radius: $radius-button;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: #FFFFFF;
+  @include button-reset;
+  flex-shrink: 0;
+  transition: all $transition-base;
+}
+
+.sendBtn:active {
+  transform: scale(0.96);
+}
+
+.emptyConv {
+  padding: 120rpx 48rpx;
+  text-align: center;
+  background: $color-bg-card;
+  margin: 0 $page-padding;
+  border-radius: $radius-lg;
+}
+
+.emptyIcon {
+  font-size: 80rpx;
+  margin-bottom: $spacing-md;
+}
+
+.emptyText {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+  line-height: 1.8;
+  margin-bottom: $spacing-lg;
+}
